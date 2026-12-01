@@ -1,7 +1,17 @@
 package fr.epita.quiz.datamodel;
 
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "question")
 public class Question {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.AUTO)
+    @Column(name = "id")
     private Long id;
+
+    @Column(name = "title")
     private String title;
 
     public Question() {}
