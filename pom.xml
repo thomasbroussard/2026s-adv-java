@@ -8,6 +8,7 @@
     <modules>
         <module>quiz-core</module>
         <module>quiz-core-em</module>
+        <module>quiz-core-pu</module>
         <module>training-exam</module>
     </modules>
 

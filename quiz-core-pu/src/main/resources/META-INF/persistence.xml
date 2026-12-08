@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    The persistence unit: the standard JPA configuration, independent from Spring.
+    It is found by its name ("quiz"):
+      - without Spring: Persistence.createEntityManagerFactory("quiz")
+      - with Spring:    LocalEntityManagerFactoryBean.setPersistenceUnitName("quiz")
+-->
+<persistence xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_2.xsd"
+             version="3.2">
+
+    <!-- RESOURCE_LOCAL: transactions handled by the application (EntityTransaction or Spring), not by an application server (JTA) -->
+    <persistence-unit name="quiz" transaction-type="RESOURCE_LOCAL">
+
+        <!-- the JPA implementation -->
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <!-- the managed entities, listed one by one (no package scanning) -->
+        <class>fr.epita.quiz.datamodel.Question</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- standard JPA properties: the connection (no Spring DataSource needed) -->
+            <property name="jakarta.persistence.jdbc.driver" value="org.h2.Driver"/>
+            <property name="jakarta.persistence.jdbc.url" value="jdbc:h2:mem:quiz-pu;DB_CLOSE_DELAY=-1"/>
+            <property name="jakarta.persistence.jdbc.user" value="sa"/>
+            <property name="jakarta.persistence.jdbc.password" value=""/>
+
+            <!-- standard JPA equivalent of hibernate.hbm2ddl.auto=create -->
+            <property name="jakarta.persistence.schema-generation.database.action" value="drop-and-create"/>
+
+            <!-- Hibernate specific properties -->
+            <property name="hibernate.show_sql" value="true"/>
+        </properties>
+    </persistence-unit>
+
+</persistence>
