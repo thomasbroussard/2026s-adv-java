@@ -6,6 +6,7 @@
       <list>
         <option value="$PROJECT_DIR$/pom.xml" />
         <option value="$PROJECT_DIR$/quiz-core-em/pom.xml" />
+        <option value="$PROJECT_DIR$/quiz-core-pu/pom.xml" />
       </list>
     </option>
   </component>
