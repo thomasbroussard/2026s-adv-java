@@ -2,7 +2,9 @@ package fr.epita.quiz.services;
 
 import fr.epita.quiz.datamodel.Question;
 import fr.epita.quiz.services.api.IQuestionDAO;
-import org.springframework.transaction.annotation.Transactional;
+import jakarta.transaction.Transactional;
+
+
 
 import java.sql.SQLException;
 import java.util.List;
@@ -21,7 +23,7 @@ import java.util.Optional;
  * (not created with {@code new} by the caller), and a call from one method of this class to another
  * one does not go through the proxy.
  */
-@Transactional(rollbackFor = SQLException.class)
+@Transactional(Transactional.TxType.REQUIRED)
 public class QuestionService {
 
     private final IQuestionDAO questionDAO;

@@ -4,7 +4,8 @@ import fr.epita.quiz.datamodel.Question;
 import fr.epita.quiz.services.api.IQuestionDAO;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
-import org.springframework.transaction.annotation.Transactional;
+import jakarta.transaction.Transactional;
+
 
 import java.util.List;
 import java.util.Optional;
@@ -43,7 +44,7 @@ public class QuestionJPADAO implements IQuestionDAO {
      * Finds a Question by primary key.
      */
     @Override
-    @Transactional(readOnly = true)
+    @Transactional
     public Optional<Question> findById(Long id) {
         return Optional.ofNullable(entityManager.find(Question.class, id));
     }
@@ -52,7 +53,7 @@ public class QuestionJPADAO implements IQuestionDAO {
      * Retrieves all questions with a JPQL query (entity and attribute names, not table and columns).
      */
     @Override
-    @Transactional(readOnly = true)
+    @Transactional
     public List<Question> findAll() {
         return entityManager.createQuery("SELECT q FROM Question q ORDER BY q.id", Question.class)
                 .getResultList();
